@@ -8,10 +8,26 @@ This project was developed as part of the **VirtualWorks Full Stack Development 
 
 ---
 
-## 🌐 Live Demo
+## 🌐 Experience Profile Studio
 
-**Try the Application:**  
-https://userprofilecardgenerator-zmeh.onrender.com
+<p align="center">
+  <a href="https://userprofilecardgenerator-zmeh.onrender.com">
+    <img src="https://img.shields.io/badge/🚀_LAUNCH_PROFILE_STUDIO-5B4BFF?style=for-the-badge&logoColor=white" alt="Launch Profile Studio"/>
+  </a>
+</p>
+
+<p align="center">
+  <b>✨ Your Identity. Your Style. Your Profile.</b><br/>
+  Create your personalized digital profile card in seconds!
+</p>
+
+<p align="center">
+  <a href="https://userprofilecardgenerator-zmeh.onrender.com">
+    <img src="https://img.shields.io/badge/Live%20Application-Available-brightgreen?style=flat-square&logo=render" alt="Live Application"/>
+  </a>
+</p>
+
+**👉 [Click here to explore Profile Studio](https://userprofilecardgenerator-zmeh.onrender.com)**
 
 ---
 
