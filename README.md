@@ -153,28 +153,32 @@ The following screenshots demonstrate the application's interface, profile gener
 The initial interface displays the profile creation form and an empty live preview.
 
 <!-- Add Screenshot 1: Application Homepage -->
-![Application Homepage](screenshots/homepage.png)
+![Application Homepage]<img width="1920" height="1080" alt="Screenshot 2026-12-14 210728" src="https://github.com/user-attachments/assets/ecd0ee2a-ac42-46c8-8dc7-e0bb8fa9ed51" />
+
 
 ### 2. Generated Profile Card
 
 After entering valid details and clicking the **Create Profile Card** button, the personalized profile card is displayed.
 
 <!-- Add Screenshot 2: Generated Profile Card -->
-![Generated Profile Card](screenshots/generated-profile.png)
+![Generated Profile Card]<img width="1920" height="1080" alt="Screenshot 2026-12-14 210923" src="https://github.com/user-attachments/assets/a718fe24-008a-4e1d-87e8-58fb4e7e3af1" />
+
 
 ### 3. Form Validation – Missing Bio
 
 The application displays an appropriate validation message when the bio field is left empty.
 
 <!-- Add Screenshot 3: Bio Validation -->
-![Bio Validation](screenshots/bio-validation.png)
+![Bio Validation]<img width="1920" height="1080" alt="Screenshot 2026-12-14 210952" src="https://github.com/user-attachments/assets/619b96e9-f0e8-4a58-92f5-cde4e82d488f" />
+
 
 ### 4. Form Validation – Empty Fields
 
 The application displays validation messages when the required profile information is missing.
 
 <!-- Add Screenshot 4: Required Field Validation -->
-![Required Field Validation](screenshots/required-field-validation.png)
+![Required Field Validation]<img width="1920" height="1080" alt="Screenshot 2026-12-14 211009" src="https://github.com/user-attachments/assets/f8d5ed1f-6e1a-499f-be9a-9be7fc6a3608" />
+
 
 ---
 
@@ -280,17 +284,6 @@ The application follows safe rendering practices when displaying user-provided i
 - Displays user-entered HTML-like text as plain text.
 
 This helps reduce the risk of Cross-Site Scripting (XSS) attacks.
-
----
-
-## ☁️ Deployment
-
-The application is deployed using **Render**.
-
-**Live Application:**  
-https://userprofilecardgenerator-zmeh.onrender.com
-
-The deployed application allows users to access the profile card generator through a web browser without running the project locally.
 
 ---
 
