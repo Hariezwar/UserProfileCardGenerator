@@ -1,128 +1,120 @@
-# User Profile Card Generator
+# User Profile Card Generator – Profile Studio
 
 **Create Your Identity. Showcase Your Personality.**
 
-A simple and interactive web application that allows users to create personalized digital profile cards by entering their name, a short biography, and an avatar image URL. The application uses Python Flask for backend validation and API processing, while HTML5, CSS3, and JavaScript provide a responsive frontend experience.
+A responsive web application that allows users to create personalized digital profile cards by entering their name, writing a short bio, and selecting an avatar or providing an image URL.
+
+This project was developed as part of the **VirtualWorks Full Stack Development Internship – Task 2**.
 
 ---
 
-## Project Objectives
+## 🌐 Live Demo
 
-- Build a clean, responsive full-stack web application using Flask and vanilla JavaScript.
-- Enforce strict server-side validation for all user inputs and return structured JSON responses.
-- Render user-provided content safely in the browser without introducing XSS vulnerabilities.
-- Follow the official VirtualWorks Task 2 API contract and pass all automated checker tests.
+**Try the Application:**  
+https://userprofilecardgenerator-zmeh.onrender.com
 
 ---
 
-## Features
+## 📌 Project Overview
 
-- **Profile Studio UI:** Modern two-column desktop layout (vertical on mobile) with purple-and-blue gradient accents.
-- **Live Bio Character Counter:** Real-time `0 / 280` character counter.
-- **Official Avatar Presets:** Quick-select buttons for the 6 official VirtualWorks avatar URLs, plus support for any valid `https://` image URL.
-- **Graceful Image Fallback:** Displays an initial-based avatar placeholder if an image URL fails to load.
-- **Field-Specific Validation:** Clear inline error messages for `name`, `bio`, `image_url`, and malformed JSON requests.
-- **Safe Rendering:** Uses `document.createElement()` and `textContent` so HTML tags (e.g., `<b>hi</b>`, `<h1>Big</h1>`, `Tom & Jerry <3`) render as plain text.
+The User Profile Card Generator is a web-based application designed to create simple and attractive digital profile cards.
 
----
+Users can enter their personal details, choose from predefined avatar options, and generate a profile card with a live preview.
 
-## Technologies Used
-
-- **Python** – Backend programming
-- **Flask** – Backend framework and REST API
-- **HTML5** – Frontend structure
-- **CSS3** – Styling and responsive layout
-- **JavaScript (Fetch API)** – Form handling and dynamic profile card generation
-- **JSON** – Client-server data exchange
+The application includes input validation to ensure that the submitted information follows the required format and character limits. It uses a Python Flask backend to process profile details through a REST API.
 
 ---
 
-## Project Folder Structure
+## 🎯 Objectives
 
-```text
-UserProfileCardGenerator/
-│
-├── app.py              # Flask server, validation logic, and /profile API
-├── requirements.txt    # Python dependencies (Flask, Gunicorn)
-├── README.md           # Project documentation
-├── .gitignore          # Git ignore rules
-├── check_profile.py    # Official VirtualWorks API test checker
-├── test_inputs.json    # Official test cases
-├── avatar_urls.txt     # Official VirtualWorks avatar URLs
-│
-└── static/
-    ├── index.html      # Main application page
-    ├── app.js          # Fetch API, validation display, and safe card rendering
-    └── style.css       # Responsive styling and card design
-```
+- Develop a responsive and user-friendly profile card generator.
+- Collect user information through an interactive form.
+- Implement backend validation using Python Flask.
+- Integrate frontend and backend using a REST API.
+- Display personalized profile cards dynamically.
+- Follow secure rendering practices to prevent HTML injection.
 
 ---
 
-## Installation Instructions
+## ✨ Features
 
-Requirements: **Python 3.10 or newer**.
-
-### Windows (PowerShell)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-```
-
-### macOS / Linux
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
+- **Profile Creation:** Enter a name and a short personal bio.
+- **Custom Image URL:** Provide an image URL using HTTPS.
+- **Avatar Selection:** Choose from six predefined avatar options.
+- **Live Profile Preview:** View the generated profile card.
+- **Form Validation:** Display meaningful error messages for invalid or missing inputs.
+- **Character Counter:** Track the bio character limit.
+- **Responsive Design:** Access the application on different screen sizes.
+- **Secure Rendering:** Display user-provided text safely without interpreting it as HTML.
 
 ---
 
-## How to Run the Application
+## 🛠️ Technologies Used
 
-### Windows (PowerShell)
-
-```powershell
-.venv\Scripts\python app.py
-```
-
-### macOS / Linux
-
-```bash
-.venv/bin/python app.py
-```
-
-Then open **http://127.0.0.1:5000** in your browser.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Form handling and dynamic profile preview |
+| Python | Backend programming |
+| Flask | REST API and server-side validation |
+| JSON | Frontend and backend data exchange |
 
 ---
 
-## API Documentation
+## 📋 Application Requirements
 
-### `POST /profile`
+The application follows the official VirtualWorks API contract.
 
-Validates a profile JSON payload, strips leading/trailing whitespace, and returns the cleaned profile or field-specific errors.
+### Input Fields
 
-#### Request Body
+| Field | Requirement |
+|---|---|
+| Name | Required string, maximum 60 characters |
+| Bio | Required string, maximum 280 characters |
+| Image URL | Required string, maximum 500 characters; HTTPS only |
+
+### Validation Rules
+
+- Remove leading and trailing spaces from input values.
+- Name must not be empty.
+- Bio must not be empty.
+- Image URL must not be empty.
+- Image URL must use HTTPS.
+- Inputs exceeding their specified character limits must be rejected.
+- Invalid inputs must return appropriate validation errors.
+
+---
+
+## ⚙️ API Documentation
+
+### POST `/profile`
+
+This endpoint accepts profile information in JSON format and validates the submitted data.
+
+**Request Body:**
 
 ```json
 {
-  "name": "Asha Verma",
-  "bio": "Final-year student who enjoys UI design and technology.",
-  "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+  "name": "Asha S",
+  "bio": "Aspiring Full Stack Developer",
+  "image_url": "https://example.com/avatar.png"
 }
 ```
 
-#### Success Response (`200 OK`)
+**Successful Response – HTTP 200**
 
 ```json
 {
-  "name": "Asha Verma",
-  "bio": "Final-year student who enjoys UI design and technology.",
-  "image_url": "https://virtualwork.in/project-files/full-stack-development/avatars/avatar-1.png"
+  "name": "Asha S",
+  "bio": "Aspiring Full Stack Developer",
+  "image_url": "https://example.com/avatar.png"
 }
 ```
 
-#### Validation Error Response (`400 Bad Request`)
+**Validation Error – HTTP 400**
+
+Invalid requests return a JSON response containing field-specific error messages.
 
 ```json
 {
@@ -132,82 +124,190 @@ Validates a profile JSON payload, strips leading/trailing whitespace, and return
 }
 ```
 
-#### Invalid JSON / Non-Object Response (`400 Bad Request`)
+The API also handles invalid or non-JSON requests according to the supplied API contract.
 
-```json
-{
-  "errors": {
-    "form": "Send the profile as a JSON object."
-  }
-}
+---
+
+## 🖥️ Application Screenshots
+
+The following screenshots demonstrate the application's interface, profile generation, and validation functionality.
+
+### 1. Application Homepage
+
+The initial interface displays the profile creation form and an empty live preview.
+
+<!-- Add Screenshot 1: Application Homepage -->
+![Application Homepage](screenshots/homepage.png)
+
+### 2. Generated Profile Card
+
+After entering valid details and clicking the **Create Profile Card** button, the personalized profile card is displayed.
+
+<!-- Add Screenshot 2: Generated Profile Card -->
+![Generated Profile Card](screenshots/generated-profile.png)
+
+### 3. Form Validation – Missing Bio
+
+The application displays an appropriate validation message when the bio field is left empty.
+
+<!-- Add Screenshot 3: Bio Validation -->
+![Bio Validation](screenshots/bio-validation.png)
+
+### 4. Form Validation – Empty Fields
+
+The application displays validation messages when the required profile information is missing.
+
+<!-- Add Screenshot 4: Required Field Validation -->
+![Required Field Validation](screenshots/required-field-validation.png)
+
+---
+
+## 📁 Project Structure
+
+```text
+User-Profile-Card-Generator/
+│
+├── app.py
+├── app.js
+├── index.html
+├── style.css
+├── requirements.txt
+│
+├── static/
+│   ├── app.js
+│   └── style.css
+│
+├── templates/
+│   └── index.html
+│
+├── test_inputs.json
+├── check_profile.py
+├── api_contract.md
+├── safe_rendering.md
+├── avatar_urls.txt
+│
+├── screenshots/
+│   ├── homepage.png
+│   ├── generated-profile.png
+│   ├── bio-validation.png
+│   └── required-field-validation.png
+│
+└── README.md
+```
+
+*Note: Keep the project structure consistent with the actual files in your submitted repository. Remove entries that are not present.*
+
+---
+
+## 🚀 Installation and Setup
+
+Follow these steps to run the project locally.
+
+**Step 1: Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**Step 2: Navigate to the project directory**
+
+```bash
+cd User-Profile-Card-Generator
+```
+
+**Step 3: Install the required dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**Step 4: Start the Flask application**
+
+```bash
+python app.py
+```
+
+**Step 5: Open the application**
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://127.0.0.1:5000
 ```
 
 ---
 
-## Validation Rules
+## 🧪 Testing
 
-| Field | Type | Required | Trimmed | Max Length | Additional Rules |
-|---|---|---|---|---|---|
-| `name` | String | Yes | Yes | 60 chars | Cannot be empty |
-| `bio` | String | Yes | Yes | 280 chars | Cannot be empty; live `0 / 280` counter |
-| `image_url` | String | Yes | Yes | 500 chars | Must start with `https://` (rejects `http://`, `javascript:`, `ftp://`, etc.) |
+The project includes the official test files provided for the VirtualWorks task.
 
----
+- `test_inputs.json` – Contains valid and invalid profile inputs.
+- `check_profile.py` – Sends test cases to the Flask server and checks the response status codes and JSON replies.
 
-## Safe Rendering and Security
+Run the application first, then execute:
 
-- User-supplied text is **never** inserted with `innerHTML`.
-- The frontend builds DOM nodes with `document.createElement()` and assigns `name` and `bio` via `textContent`.
-- `img.alt` is set to `profile.name`, and `img.src` is only assigned after verifying `profile.image_url.startsWith("https://")`.
-- The Flask backend returns the original stripped text without HTML-escaping, leaving safe rendering to the browser.
+```bash
+python check_profile.py
+```
+
+The application should be tested against the official API contract and the supplied test cases.
 
 ---
 
-## Testing Procedures
+## 🔒 Secure Rendering
 
-1. Start the Flask server:
-   ```powershell
-   .venv\Scripts\python app.py
-   ```
-2. In a second terminal, run the official VirtualWorks checker:
-   ```powershell
-   .venv\Scripts\python check_profile.py
-   ```
-3. Manually test safe rendering in the UI by submitting `<b>hi</b>`, `<h1>Big</h1>`, and `Tom & Jerry <3` and confirming they appear literally as typed.
+The application follows safe rendering practices when displaying user-provided information.
 
----
+- Uses JavaScript `textContent` instead of `innerHTML` for user-generated text.
+- Creates profile card elements using `document.createElement`.
+- Validates image URLs to allow HTTPS only.
+- Displays user-entered HTML-like text as plain text.
 
-## Application Screenshots
-
-### Screenshot 1 – Valid Profile Card
-
-> _[Placeholder: Add screenshot of a successfully generated profile card here, e.g., `![Valid Profile Card](screenshots/valid-card.png)`]_
-
-### Screenshot 2 – Invalid Input Validation
-
-> _[Placeholder: Add screenshot of validation error messages when invalid input is submitted here, e.g., `![Invalid Input Validation](screenshots/invalid-input.png)`]_
+This helps reduce the risk of Cross-Site Scripting (XSS) attacks.
 
 ---
 
-## Deployment on Render
+## ☁️ Deployment
 
-1. Push the repository to GitHub.
-2. Create a new **Web Service** on [Render](https://render.com) connected to your repository.
-3. Configure the service:
-   - **Environment:** `Python 3`
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `gunicorn app:app` (or `python app.py`)
-4. Render automatically provides the `PORT` environment variable, and `app.py` binds to `0.0.0.0:$PORT`.
+The application is deployed using **Render**.
 
----
+**Live Application:**  
+https://userprofilecardgenerator-zmeh.onrender.com
 
-## Internship Information
-
-- **Program:** VirtualWorks Full Stack Development Internship
-- **Task:** Task 2 – User Profile Card Generator
+The deployed application allows users to access the profile card generator through a web browser without running the project locally.
 
 ---
 
-## Conclusion
+## 🔮 Future Enhancements
 
-This project demonstrates end-to-end form handling, strict server-side REST API validation with Flask, XSS-safe DOM rendering in vanilla JavaScript, and responsive UI design ready for production deployment.
+- Add downloadable profile cards.
+- Provide more avatar customization options.
+- Add different profile card themes.
+- Support additional profile details.
+- Introduce social media profile links.
+
+---
+
+## 👨‍💻 Internship Details
+
+**Internship:** VirtualWorks – Full Stack Development Internship
+
+**Task:** Task 2 – User Profile Card Generator
+
+**Project Name:** Profile Studio
+
+**Backend:** Python Flask
+
+**Frontend:** HTML, CSS and JavaScript
+
+**Deployment Platform:** Render
+
+---
+
+## 🏁 Conclusion
+
+The User Profile Card Generator demonstrates the integration of frontend technologies with a Python Flask backend to create a simple and interactive web application.
+
+Through this project, I gained practical experience in form handling, REST API development, server-side validation, dynamic UI updates, secure rendering, and web application deployment.
+
+**Developed with dedication as part of the VirtualWorks Full Stack Development Internship.**
