@@ -1,4 +1,4 @@
-# User Profile Card Generator – Profile Studio
+## 🪪 User Profile Card Generator – Profile Studio
 
 **Create Your Identity. Showcase Your Personality.**
 
